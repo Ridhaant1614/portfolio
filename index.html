@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ridhaant Thackur | Systems Architect & Quantitative Engineer</title>
+  <meta name="description" content="Computer Science Engineer specializing in distributed systems, GPU-accelerated computing, algorithmic trading infrastructure, and AI/ML pipelines. Creator of AlgoStack — a 37,228-line institutional trading platform.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='monospace'>&gt;_</text></svg>">
+  <script src="main.js" defer></script>
+</head>
+<body>
+
+  <!-- 1. Background Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- 2. Navigation -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">RT<span class="nav-logo-dot">.</span></a>
+    <div class="nav-links" id="nav-links">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#tech-stack" class="nav-link">Stack</a>
+      <a href="#projects" class="nav-link">Systems</a>
+      <a href="#metrics" class="nav-link">Telemetry</a>
+      <a href="#timeline" class="nav-link">Log</a>
+      <a href="#resumes" class="nav-link">Builds</a>
+      <a href="#contact" class="nav-link">Connect</a>
+    </div>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- 3. Hero Section -->
+  <section id="hero" class="hero-section">
+    <!-- Terminal: shown first, hidden after boot -->
+    <div class="terminal" id="terminal">
+      <div class="terminal-header">
+        <div class="terminal-dots">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </div>
+        <span class="terminal-title">ridhaant@algostack:~</span>
+      </div>
+      <div class="terminal-body" id="terminal-body">
+        <!-- Lines injected by JS -->
+      </div>
+    </div>
+    <!-- Hero content: revealed after terminal boot -->
+    <div class="hero-content" id="hero-content">
+      <h1 class="hero-name" id="hero-name" data-text="Ridhaant Thackur">
+        <span class="hero-name-first">Ridhaant</span>
+        <span class="hero-name-last">Thackur</span>
+      </h1>
+      <div class="hero-titles">
+        <span id="typed-text"></span>
+        <span class="cursor-blink">|</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#projects" class="cta-btn cta-primary">
+          <span class="cta-text">View Systems</span>
+          <span class="cta-arrow">→</span>
+        </a>
+        <a href="#resumes" class="cta-btn cta-outline">
+          <span class="cta-text">Download Resume</span>
+        </a>
+      </div>
+    </div>
+    <div class="scroll-indicator" id="scroll-indicator">
+      <span class="scroll-text">scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- 4. About Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// SYSTEM_OVERVIEW</span>
+        <h2 class="section-title">About<span class="accent">.</span></h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-text fade-in">
+          <p>I architect production systems that run unattended against live markets. My flagship project, AlgoStack, is a 37,228-line sole-authored Python platform that orchestrates 24 concurrent OS processes across NSE Equities, MCX Commodities, and Binance Crypto — simultaneously. It features GPU-accelerated parameter sweeps processing 1.2M+ evaluations per tick, self-healing process supervision with market-calendar awareness, and enterprise-grade authentication from scratch. Every line is mine. Every system ships.</p>
+          <p>I'm a final-year B.Tech Computer Science student at LNMIIT Jaipur, ranked in the top 2.4% nationwide (JEE Mains 97.55 percentile). I build across the full stack — from Numba JIT kernels and ZeroMQ IPC buses to React dashboards and React Native mobile apps — but my deepest passion is systems engineering: making complex distributed architectures reliable, fast, and observable.</p>
+        </div>
+        <div class="about-details fade-in">
+          <div class="detail-card">
+            <span class="detail-label">Education</span>
+            <span class="detail-value">B.Tech CSE</span>
+            <span class="detail-sub">LNMIIT Jaipur • 2022–2026</span>
+          </div>
+          <div class="detail-card">
+            <span class="detail-label">JEE Mains</span>
+            <span class="detail-value"><span class="counter" data-target="97.55" data-suffix="%ile">0</span></span>
+            <span class="detail-sub">Top 2.4% Nationwide</span>
+          </div>
+          <div class="detail-card">
+            <span class="detail-label">Location</span>
+            <span class="detail-value">Mumbai, India</span>
+          </div>
+          <div class="detail-card">
+            <span class="detail-label">Focus</span>
+            <span class="detail-value status-active"><span class="status-dot"></span>Building Production Systems</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Tech Stack Section -->
+  <section id="tech-stack" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// RUNTIME_ENVIRONMENT</span>
+        <h2 class="section-title">Tech Stack<span class="accent">.</span></h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="tech-categories">
+        <div class="tech-category fade-in">
+          <h3 class="tech-category-name">Languages</h3>
+          <div class="tech-items">
+            <div class="tech-item"><span class="tech-name">Python</span></div>
+            <div class="tech-item"><span class="tech-name">C++</span></div>
+            <div class="tech-item"><span class="tech-name">C</span></div>
+            <div class="tech-item"><span class="tech-name">Java</span></div>
+            <div class="tech-item"><span class="tech-name">JavaScript</span></div>
+            <div class="tech-item"><span class="tech-name">TypeScript</span></div>
+            <div class="tech-item"><span class="tech-name">SQL</span></div>
+            <div class="tech-item"><span class="tech-name">Bash</span></div>
+          </div>
+        </div>
+        <div class="tech-category fade-in">
+          <h3 class="tech-category-name">Systems & Backend</h3>
+          <div class="tech-items">
+            <div class="tech-item"><span class="tech-name">FastAPI</span></div>
+            <div class="tech-item"><span class="tech-name">Flask</span></div>
+            <div class="tech-item"><span class="tech-name">ZeroMQ</span></div>
+            <div class="tech-item"><span class="tech-name">REST APIs</span></div>
+            <div class="tech-item"><span class="tech-name">WebSockets</span></div>
+            <div class="tech-item"><span class="tech-name">Pydantic</span></div>
+          </div>
+        </div>
+        <div class="tech-category fade-in">
+          <h3 class="tech-category-name">GPU & HPC</h3>
+          <div class="tech-items">
+            <div class="tech-item"><span class="tech-name">CuPy / CUDA 12</span></div>
+            <div class="tech-item"><span class="tech-name">Numba JIT</span></div>
+            <div class="tech-item"><span class="tech-name">NumPy</span></div>
+            <div class="tech-item"><span class="tech-name">SciPy</span></div>
+            <div class="tech-item"><span class="tech-name">Vectorization</span></div>
+          </div>
+        </div>
+        <div class="tech-category fade-in">
+          <h3 class="tech-category-name">AI & Machine Learning</h3>
+          <div class="tech-items">
+            <div class="tech-item"><span class="tech-name">OpenAI</span></div>
+            <div class="tech-item"><span class="tech-name">Anthropic Claude</span></div>
+            <div class="tech-item"><span class="tech-name">Groq</span></div>
+            <div class="tech-item"><span class="tech-name">Gemini</span></div>
+            <div class="tech-item"><span class="tech-name">LightGBM</span></div>
+            <div class="tech-item"><span class="tech-name">PyTorch</span></div>
+            <div class="tech-item"><span class="tech-name">scikit-learn</span></div>
+            <div class="tech-item"><span class="tech-name">VADER NLP</span></div>
+          </div>
+        </div>
+        <div class="tech-category fade-in">
+          <h3 class="tech-category-name">Data Engineering</h3>
+          <div class="tech-items">
+            <div class="tech-item"><span class="tech-name">PostgreSQL</span></div>
+            <div class="tech-item"><span class="tech-name">SQLite</span></div>
+            <div class="tech-item"><span class="tech-name">Supabase</span></div>
+            <div class="tech-item"><span class="tech-name">Redis</span></div>
+            <div class="tech-item"><span class="tech-name">Pandas</span></div>
+            <div class="tech-item"><span class="tech-name">JSONL Ledgers</span></div>
+          </div>
+        </div>
+        <div class="tech-category fade-in">
+          <h3 class="tech-category-name">DevOps & Infra</h3>
+          <div class="tech-items">
+            <div class="tech-item"><span class="tech-name">Docker</span></div>
+            <div class="tech-item"><span class="tech-name">Kubernetes</span></div>
+            <div class="tech-item"><span class="tech-name">Terraform</span></div>
+            <div class="tech-item"><span class="tech-name">Cloudflare</span></div>
+            <div class="tech-item"><span class="tech-name">Nginx</span></div>
+            <div class="tech-item"><span class="tech-name">CI/CD</span></div>
+          </div>
+        </div>
+        <div class="tech-category fade-in">
+          <h3 class="tech-category-name">Frontend</h3>
+          <div class="tech-items">
+            <div class="tech-item"><span class="tech-name">React 18</span></div>
+            <div class="tech-item"><span class="tech-name">Next.js</span></div>
+            <div class="tech-item"><span class="tech-name">Vite</span></div>
+            <div class="tech-item"><span class="tech-name">Tailwind CSS</span></div>
+            <div class="tech-item"><span class="tech-name">Plotly Dash</span></div>
+            <div class="tech-item"><span class="tech-name">React Native / Expo</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="tech-marquee">
+        <div class="marquee-track">
+          <!-- First set -->
+          <span class="marquee-item">Python</span>
+          <span class="marquee-item">C++</span>
+          <span class="marquee-item">C</span>
+          <span class="marquee-item">Java</span>
+          <span class="marquee-item">JavaScript</span>
+          <span class="marquee-item">TypeScript</span>
+          <span class="marquee-item">SQL</span>
+          <span class="marquee-item">Bash</span>
+          <span class="marquee-item">FastAPI</span>
+          <span class="marquee-item">Flask</span>
+          <span class="marquee-item">ZeroMQ</span>
+          <span class="marquee-item">REST APIs</span>
+          <span class="marquee-item">WebSockets</span>
+          <span class="marquee-item">Pydantic</span>
+          <span class="marquee-item">CuPy / CUDA 12</span>
+          <span class="marquee-item">Numba JIT</span>
+          <span class="marquee-item">NumPy</span>
+          <span class="marquee-item">SciPy</span>
+          <span class="marquee-item">Vectorization</span>
+          <span class="marquee-item">OpenAI</span>
+          <span class="marquee-item">Anthropic Claude</span>
+          <span class="marquee-item">Groq</span>
+          <span class="marquee-item">Gemini</span>
+          <span class="marquee-item">LightGBM</span>
+          <span class="marquee-item">PyTorch</span>
+          <span class="marquee-item">scikit-learn</span>
+          <span class="marquee-item">VADER NLP</span>
+          <span class="marquee-item">PostgreSQL</span>
+          <span class="marquee-item">SQLite</span>
+          <span class="marquee-item">Supabase</span>
+          <span class="marquee-item">Redis</span>
+          <span class="marquee-item">Pandas</span>
+          <span class="marquee-item">JSONL Ledgers</span>
+          <span class="marquee-item">Docker</span>
+          <span class="marquee-item">Kubernetes</span>
+          <span class="marquee-item">Terraform</span>
+          <span class="marquee-item">Cloudflare</span>
+          <span class="marquee-item">Nginx</span>
+          <span class="marquee-item">CI/CD</span>
+          <span class="marquee-item">React 18</span>
+          <span class="marquee-item">Next.js</span>
+          <span class="marquee-item">Vite</span>
+          <span class="marquee-item">Tailwind CSS</span>
+          <span class="marquee-item">Plotly Dash</span>
+          <span class="marquee-item">React Native / Expo</span>
+          
+          <!-- Second set (Duplicated) -->
+          <span class="marquee-item">Python</span>
+          <span class="marquee-item">C++</span>
+          <span class="marquee-item">C</span>
+          <span class="marquee-item">Java</span>
+          <span class="marquee-item">JavaScript</span>
+          <span class="marquee-item">TypeScript</span>
+          <span class="marquee-item">SQL</span>
+          <span class="marquee-item">Bash</span>
+          <span class="marquee-item">FastAPI</span>
+          <span class="marquee-item">Flask</span>
+          <span class="marquee-item">ZeroMQ</span>
+          <span class="marquee-item">REST APIs</span>
+          <span class="marquee-item">WebSockets</span>
+          <span class="marquee-item">Pydantic</span>
+          <span class="marquee-item">CuPy / CUDA 12</span>
+          <span class="marquee-item">Numba JIT</span>
+          <span class="marquee-item">NumPy</span>
+          <span class="marquee-item">SciPy</span>
+          <span class="marquee-item">Vectorization</span>
+          <span class="marquee-item">OpenAI</span>
+          <span class="marquee-item">Anthropic Claude</span>
+          <span class="marquee-item">Groq</span>
+          <span class="marquee-item">Gemini</span>
+          <span class="marquee-item">LightGBM</span>
+          <span class="marquee-item">PyTorch</span>
+          <span class="marquee-item">scikit-learn</span>
+          <span class="marquee-item">VADER NLP</span>
+          <span class="marquee-item">PostgreSQL</span>
+          <span class="marquee-item">SQLite</span>
+          <span class="marquee-item">Supabase</span>
+          <span class="marquee-item">Redis</span>
+          <span class="marquee-item">Pandas</span>
+          <span class="marquee-item">JSONL Ledgers</span>
+          <span class="marquee-item">Docker</span>
+          <span class="marquee-item">Kubernetes</span>
+          <span class="marquee-item">Terraform</span>
+          <span class="marquee-item">Cloudflare</span>
+          <span class="marquee-item">Nginx</span>
+          <span class="marquee-item">CI/CD</span>
+          <span class="marquee-item">React 18</span>
+          <span class="marquee-item">Next.js</span>
+          <span class="marquee-item">Vite</span>
+          <span class="marquee-item">Tailwind CSS</span>
+          <span class="marquee-item">Plotly Dash</span>
+          <span class="marquee-item">React Native / Expo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Projects Section -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// DEPLOYED_SYSTEMS</span>
+        <h2 class="section-title">Projects<span class="accent">.</span></h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="projects-list">
+        
+        <!-- Project 01 -->
+        <div class="project-card fade-in">
+          <div class="project-header">
+            <span class="project-number">01</span>
+            <h3 class="project-name">AlgoStack</h3>
+            <span class="project-type">Institutional Trading Platform</span>
+          </div>
+          <div class="project-body">
+            <p class="project-desc">Sole-authored institutional-grade multi-process algorithmic trading platform running unattended against 3 concurrent live markets. Features GPU-accelerated parameter sweeps (CuPy CUDA → Numba JIT → NumPy fallback), a self-healing process supervisor with market-calendar awareness, ZeroMQ IPC bus with HWM backpressure, and enterprise TOTP 2FA authentication — all from scratch.</p>
+            <div class="project-highlights">
+              <div class="highlight-item">24 managed OS processes supervised by a dependency-graph autohealer</div>
+              <div class="highlight-item">3-tier GPU compute: CuPy CUDA → Numba JIT → NumPy with byte-identical deterministic verification</div>
+              <div class="highlight-item">ZeroMQ PUB/SUB IPC bus across 3 dedicated ports with atomic JSON write fallback</div>
+              <div class="highlight-item">Peak-retreat risk engine with state-machine tracking and anti-retrigger guards</div>
+            </div>
+          </div>
+          <div class="project-footer">
+            <div class="project-stack">
+              <span class="stack-tag">Python</span>
+              <span class="stack-tag">CuPy/CUDA</span>
+              <span class="stack-tag">Numba</span>
+              <span class="stack-tag">ZeroMQ</span>
+              <span class="stack-tag">FastAPI</span>
+              <span class="stack-tag">React</span>
+              <span class="stack-tag">Docker</span>
+              <span class="stack-tag">PostgreSQL</span>
+            </div>
+            <div class="project-metrics">
+              <div class="metric-block">
+                <span class="metric-val counter" data-target="37228">0</span>
+                <span class="metric-label">Lines of Code</span>
+              </div>
+              <div class="metric-block">
+                <span class="metric-val counter" data-target="24">0</span>
+                <span class="metric-label">Processes</span>
+              </div>
+              <div class="metric-block">
+                <span class="metric-val counter" data-target="3">0</span>
+                <span class="metric-label">Markets</span>
+              </div>
+              <div class="metric-block">
+                <span class="metric-val counter" data-target="1.2" data-suffix="M+">0</span>
+                <span class="metric-label">Ops/Tick</span>
+              </div>
+            </div>
+          </div>
+          <a href="https://github.com/Ridhaant" class="project-link-overlay" aria-label="View AlgoStack on GitHub" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+
+        <!-- Project 02 -->
+        <div class="project-card fade-in">
+          <div class="project-header">
+            <span class="project-number">02</span>
+            <h3 class="project-name">SentinelVault</h3>
+            <span class="project-type">Zero-Trust Authentication Platform</span>
+          </div>
+          <div class="project-body">
+            <p class="project-desc">Self-hosted, self-authored authentication service implementing RFC 6238 TOTP two-factor authentication, role-based access control (admin, analyst, read-only), bcrypt-hashed backup codes, CSRF protection, and tamper-evident append-only audit logging. Built entirely from scratch — no auth libraries.</p>
+            <div class="project-highlights">
+              <div class="highlight-item">RFC 6238 compliant TOTP 2FA implementation from first principles</div>
+              <div class="highlight-item">SHA-256 HMAC hash-chained audit ledger with forensic integrity verification</div>
+              <div class="highlight-item">Argon2id password hashing, ECDSA Web3 wallet signatures, and short-lived JWTs</div>
+            </div>
+          </div>
+          <div class="project-footer">
+            <div class="project-stack">
+              <span class="stack-tag">Python</span>
+              <span class="stack-tag">FastAPI</span>
+              <span class="stack-tag">Argon2id</span>
+              <span class="stack-tag">ECDSA</span>
+              <span class="stack-tag">SHA-256</span>
+              <span class="stack-tag">JWT</span>
+              <span class="stack-tag">Pytest</span>
+            </div>
+            <div class="project-metrics">
+              <div class="metric-block">
+                <span class="metric-val counter" data-target="1481">0</span>
+                <span class="metric-label">Lines of Code</span>
+              </div>
+              <div class="metric-block">
+                <span class="metric-val counter" data-target="3">0</span>
+                <span class="metric-label">RBAC Tiers</span>
+              </div>
+            </div>
+          </div>
+          <a href="https://github.com/Ridhaant" class="project-link-overlay" aria-label="View SentinelVault on GitHub" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+
+        <!-- Project 03 -->
+        <div class="project-card fade-in">
+          <div class="project-header">
+            <span class="project-number">03</span>
+            <h3 class="project-name">AI Hedge Fund</h3>
+            <span class="project-type">Multi-Agent Investment Simulator</span>
+          </div>
+          <div class="project-body">
+            <p class="project-desc">Proof-of-concept AI-powered hedge fund where 19 specialized LLM agents — each embodying legendary investor personas (Buffett, Munger, Burry, Druckenmiller, Taleb, etc.) — collaboratively analyze markets, debate strategies, and simulate trading decisions via LangGraph state-graph orchestration.</p>
+            <div class="project-highlights">
+              <div class="highlight-item">19 distinct agent personas with specialized investment philosophies and risk profiles</div>
+              <div class="highlight-item">LangGraph state-graph orchestration for collaborative multi-agent decision workflows</div>
+              <div class="highlight-item">Multi-LLM provider support: OpenAI, Anthropic, Groq, DeepSeek, Gemini, Ollama</div>
+            </div>
+          </div>
+          <div class="project-footer">
+            <div class="project-stack">
+              <span class="stack-tag">Python</span>
+              <span class="stack-tag">LangChain</span>
+              <span class="stack-tag">LangGraph</span>
+              <span class="stack-tag">OpenAI</span>
+              <span class="stack-tag">Anthropic</span>
+              <span class="stack-tag">FastAPI</span>
+              <span class="stack-tag">SQLAlchemy</span>
+            </div>
+            <div class="project-metrics">
+              <div class="metric-block">
+                <span class="metric-val counter" data-target="19">0</span>
+                <span class="metric-label">AI Agents</span>
+              </div>
+              <div class="metric-block">
+                <span class="metric-val counter" data-target="6">0</span>
+                <span class="metric-label">LLM Providers</span>
+              </div>
+            </div>
+          </div>
+          <a href="https://github.com/Ridhaant" class="project-link-overlay" aria-label="View AI Hedge Fund on GitHub" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+
+        <!-- Project 04 -->
+        <div class="project-card fade-in">
+          <div class="project-header">
+            <span class="project-number">04</span>
+            <h3 class="project-name">Automation Platform</h3>
+            <span class="project-type">Autonomous Content Pipeline</span>
+          </div>
+          <div class="project-body">
+            <p class="project-desc">Fully autonomous social media content factory that researches trending topics via Firecrawl, generates video scripts with multi-LLM fallback, synthesizes video content with Edge-TTS voiceovers, and distributes across YouTube, Instagram, TikTok, LinkedIn, and Twitter/X using stealth browser automation.</p>
+            <div class="project-highlights">
+              <div class="highlight-item">End-to-end pipeline: topic research → script generation → video synthesis → upload</div>
+              <div class="highlight-item">Stealth multi-browser execution with Playwright for automated social platform uploads</div>
+              <div class="highlight-item">Async worker pool with APScheduler for non-blocking multi-niche content dispatch</div>
+            </div>
+          </div>
+          <div class="project-footer">
+            <div class="project-stack">
+              <span class="stack-tag">Python</span>
+              <span class="stack-tag">Playwright</span>
+              <span class="stack-tag">MoviePy</span>
+              <span class="stack-tag">Edge-TTS</span>
+              <span class="stack-tag">OpenAI</span>
+              <span class="stack-tag">Firecrawl</span>
+              <span class="stack-tag">APScheduler</span>
+            </div>
+            <div class="project-metrics">
+              <div class="metric-block">
+                <span class="metric-val counter" data-target="5">0</span>
+                <span class="metric-label">Platforms</span>
+              </div>
+              <div class="metric-block">
+                <span class="metric-val">24/7</span>
+                <span class="metric-label">Autonomous</span>
+              </div>
+            </div>
+          </div>
+          <a href="https://github.com/Ridhaant" class="project-link-overlay" aria-label="View Automation Platform on GitHub" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+
+        <!-- Project 05 -->
+        <div class="project-card fade-in">
+          <div class="project-header">
+            <span class="project-number">05</span>
+            <h3 class="project-name">VectorSweep</h3>
+            <span class="project-type">GPU-Accelerated Parameter Library</span>
+          </div>
+          <div class="project-body">
+            <p class="project-desc">Standalone high-performance evaluation library that sweeps extensive parameter grids against intraday price series in a single vectorized pass using NumPy broadcasting and boolean masking. Auto-detects available compute hardware and gracefully degrades across 3 tiers.</p>
+            <div class="project-highlights">
+              <div class="highlight-item">Single vectorized pass: eliminates per-variant Python loops in hot evaluation paths</div>
+              <div class="highlight-item">Auto-detecting 3-tier compute: CuPy CUDA → Numba JIT (parallel=True, fastmath=True) → NumPy</div>
+              <div class="highlight-item">Python Decimal precision for parameter grid generation — zero float64 accumulation drift</div>
+            </div>
+          </div>
+          <div class="project-footer">
+            <div class="project-stack">
+              <span class="stack-tag">Python</span>
+              <span class="stack-tag">CuPy</span>
+              <span class="stack-tag">CUDA 12</span>
+              <span class="stack-tag">Numba JIT</span>
+              <span class="stack-tag">NumPy</span>
+              <span class="stack-tag">Decimal</span>
+            </div>
+            <div class="project-metrics">
+              <div class="metric-block">
+                <span class="metric-val counter" data-target="2175">0</span>
+                <span class="metric-label">Lines of Code</span>
+              </div>
+              <div class="metric-block">
+                <span class="metric-val counter" data-target="3">0</span>
+                <span class="metric-label">Compute Tiers</span>
+              </div>
+            </div>
+          </div>
+          <a href="https://github.com/Ridhaant" class="project-link-overlay" aria-label="View VectorSweep on GitHub" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+
+        <!-- Project 06 -->
+        <div class="project-card fade-in">
+          <div class="project-header">
+            <span class="project-number">06</span>
+            <h3 class="project-name">SentiTrade</h3>
+            <span class="project-type">Real-Time NLP Sentiment Pipeline</span>
+          </div>
+          <div class="project-body">
+            <p class="project-desc">Concurrent live RSS ingestion pipeline processing Indian financial press feeds with extended VADER sentiment analysis, custom domain lexicons tuned for NSE/BSE terminology, multi-sector classification, and real-time trading signal emission over ZeroMQ PUSH sockets.</p>
+            <div class="project-highlights">
+              <div class="highlight-item">Domain-adaptive VADER lexicon enriched with Indian financial terminology (NSE/BSE)</div>
+              <div class="highlight-item">SHA-256 URL deduplication with bounded FIFO buffer for duplicate article prevention</div>
+              <div class="highlight-item">Real-time signal emission to downstream trading engines via ZeroMQ PUSH sockets</div>
+            </div>
+          </div>
+          <div class="project-footer">
+            <div class="project-stack">
+              <span class="stack-tag">Python</span>
+              <span class="stack-tag">VADER NLP</span>
+              <span class="stack-tag">ZeroMQ</span>
+              <span class="stack-tag">RSS</span>
+              <span class="stack-tag">SHA-256</span>
+              <span class="stack-tag">pytest</span>
+            </div>
+            <div class="project-metrics">
+              <div class="metric-block">
+                <span class="metric-val counter" data-target="11">0</span>
+                <span class="metric-label">RSS Feeds</span>
+              </div>
+              <div class="metric-block">
+                <span class="metric-val">Yes</span>
+                <span class="metric-label">Real-Time Signals</span>
+              </div>
+            </div>
+          </div>
+          <a href="https://github.com/Ridhaant" class="project-link-overlay" aria-label="View SentiTrade on GitHub" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Metrics Section -->
+  <section id="metrics" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// SYSTEM_TELEMETRY</span>
+        <h2 class="section-title">Metrics<span class="accent">.</span></h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-card fade-in">
+          <span class="metric-icon">&gt;_</span>
+          <span class="metric-number counter" data-target="37228">0</span>
+          <span class="metric-title">Lines of Code</span>
+        </div>
+        <div class="metric-card fade-in">
+          <span class="metric-icon">⚡</span>
+          <span class="metric-number counter" data-target="1.2" data-suffix="M+">0</span>
+          <span class="metric-title">Ops per Tick</span>
+        </div>
+        <div class="metric-card fade-in">
+          <span class="metric-icon">◉</span>
+          <span class="metric-number counter" data-target="24">0</span>
+          <span class="metric-title">Managed Processes</span>
+        </div>
+        <div class="metric-card fade-in">
+          <span class="metric-icon">⬡</span>
+          <span class="metric-number counter" data-target="39">0</span>
+          <span class="metric-title">Core Modules</span>
+        </div>
+        <div class="metric-card fade-in">
+          <span class="metric-icon">◈</span>
+          <span class="metric-number counter" data-target="3">0</span>
+          <span class="metric-title">Live Markets</span>
+        </div>
+        <div class="metric-card fade-in">
+          <span class="metric-icon">△</span>
+          <span class="metric-number counter" data-target="19">0</span>
+          <span class="metric-title">AI Agents</span>
+        </div>
+        <div class="metric-card fade-in">
+          <span class="metric-icon">▣</span>
+          <span class="metric-number counter" data-target="6">0</span>
+          <span class="metric-title">Deployed Systems</span>
+        </div>
+        <div class="metric-card fade-in">
+          <span class="metric-icon">✦</span>
+          <span class="metric-number counter" data-target="97.55" data-suffix="%ile">0</span>
+          <span class="metric-title">JEE Mains Rank</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Timeline Section -->
+  <section id="timeline" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// GIT_LOG --oneline</span>
+        <h2 class="section-title">Timeline<span class="accent">.</span></h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="timeline-wrapper">
+        <div class="timeline-track"></div>
+        
+        <div class="timeline-item fade-in">
+          <div class="timeline-marker">
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-date">2026</span>
+            <h3 class="timeline-heading">AlgoStack v10 — Institutional Hybrid Edition</h3>
+            <p class="timeline-desc">37,228 LOC across 39 modules. GPU parameter sweeps, 3-market execution, enterprise auth, SaaS billing. Running unattended 24/7.</p>
+          </div>
+        </div>
+        
+        <div class="timeline-item fade-in">
+          <div class="timeline-marker">
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-date">2025</span>
+            <h3 class="timeline-heading">AI Hedge Fund & Multi-Agent Systems</h3>
+            <p class="timeline-desc">19-agent LangGraph investment simulator. Multi-LLM racing engine (G0DM0D3 Ultraplinian). Autonomous content automation pipeline.</p>
+          </div>
+        </div>
+        
+        <div class="timeline-item fade-in">
+          <div class="timeline-marker">
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-date">2025</span>
+            <h3 class="timeline-heading">VectorSweep & SentiTrade Open Source</h3>
+            <p class="timeline-desc">Extracted GPU parameter sweep library and NLP sentiment pipeline as standalone open-source packages.</p>
+          </div>
+        </div>
+        
+        <div class="timeline-item fade-in">
+          <div class="timeline-marker">
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-date">2024</span>
+            <h3 class="timeline-heading">AlgoStack v1 — First Live Trades</h3>
+            <p class="timeline-desc">Initial NSE equity trading engine with X-multiplier level framework. Paper trading, basic scanners, Telegram alerts.</p>
+          </div>
+        </div>
+        
+        <div class="timeline-item fade-in">
+          <div class="timeline-marker">
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-date">2022</span>
+            <h3 class="timeline-heading">B.Tech CSE — LNMIIT Jaipur</h3>
+            <p class="timeline-desc">Admitted to The LNM Institute of Information Technology. JEE Mains 97.55 percentile (Top 2.4% nationwide).</p>
+          </div>
+        </div>
+        
+        <div class="timeline-item fade-in">
+          <div class="timeline-marker">
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-date">2020</span>
+            <h3 class="timeline-heading">Foundation — IGCSE & HSC</h3>
+            <p class="timeline-desc">Cambridge IGCSE from Vibgyor High International, Mumbai. HSC from Pace Junior Science College, Mumbai.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Resume Section -->
+  <section id="resumes" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// BUILD_ARTIFACTS</span>
+        <h2 class="section-title">Resumes<span class="accent">.</span></h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="resume-grid" style="grid-template-columns: 1fr; max-width: 600px; margin: 0 auto;">
+        <div class="resume-card fade-in" data-accent="#00ff88">
+          <span class="resume-icon">📄</span>
+          <h3 class="resume-role">Systems Architect & Quantitative Engineer</h3>
+          <p class="resume-desc">Comprehensive profile consolidating Software Engineering, ML, Quant, and DevOps experience into a single master document.</p>
+          <a href="Ridhaant_Thackur_Master_Resume.pdf" class="resume-btn" download>$ wget Ridhaant_Thackur_Master_Resume.pdf</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Contact Section -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// ESTABLISH_CONNECTION</span>
+        <h2 class="section-title">Contact<span class="accent">.</span></h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info fade-in">
+          <div class="contact-item">
+            <span class="contact-icon">✉</span>
+            <div class="contact-detail">
+              <span class="contact-label">Email</span>
+              <span class="contact-value">redantthakur@gmail.com</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">☎</span>
+            <div class="contact-detail">
+              <span class="contact-label">Phone</span>
+              <span class="contact-value">+91 7021610641</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">◎</span>
+            <div class="contact-detail">
+              <span class="contact-label">Location</span>
+              <span class="contact-value">Mumbai, Maharashtra, India</span>
+            </div>
+          </div>
+        </div>
+        <div class="contact-links fade-in">
+          <div class="contact-link-card">
+            <a href="https://github.com/Ridhaant" class="contact-link" target="_blank" rel="noopener noreferrer">
+              <div class="link-content">
+                <span class="link-label">GitHub</span>
+                <span class="link-subtext">github.com/Ridhaant</span>
+              </div>
+            </a>
+          </div>
+          <div class="contact-link-card">
+            <a href="https://linkedin.com/in/ridhaant" class="contact-link" target="_blank" rel="noopener noreferrer">
+              <div class="link-content">
+                <span class="link-label">LinkedIn</span>
+                <span class="link-subtext">linkedin.com/in/ridhaant</span>
+              </div>
+            </a>
+          </div>
+          <div class="contact-link-card">
+            <a href="mailto:redantthakur@gmail.com" class="contact-link">
+              <div class="link-content">
+                <span class="link-label">Email</span>
+                <span class="link-subtext">redantthakur@gmail.com</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p class="footer-text">Designed & Engineered by <span class="accent">Ridhaant Thackur</span></p>
+      <p class="footer-sub">Built with zero dependencies. Every pixel earned its place.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
